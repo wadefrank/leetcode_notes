@@ -60,6 +60,55 @@ cur->next = newNode;
 
 # 题目汇总
 
+
+## 61. 旋转链表
+
+https://leetcode.cn/problems/rotate-list/
+
+给你一个链表的头节点 `head` ，旋转链表，将链表每个节点向右移动 `k` 个位置。
+
+```C++
+/**
+* Definition for singly-linked list.
+* struct ListNode {
+*     int val;
+*     ListNode *next;
+*     ListNode() : val(0), next(nullptr) {}
+*     ListNode(int x) : val(x), next(nullptr) {}
+*     ListNode(int x, ListNode *next) : val(x), next(next) {}
+* };
+*/
+class Solution {
+public:
+	ListNode* rotateRight(ListNode* head, int k) {
+		if (k == 0 || head == nullptr || head->next == nullptr)
+			return head;
+		
+		int len = 1;
+		ListNode* iter = head;
+		while (iter->next != nullptr) {
+			iter = iter->next;
+			len++;
+		}
+		
+		int add = len - k % len;
+		if (add == len)
+			return head;
+		
+		iter->next = head;
+		while (add--) {
+			iter = iter->next;
+		}
+		ListNode* ret = iter->next;
+		iter->next = nullptr;
+		return ret;
+	}
+};
+
+```
+
+
+
 ## 1 两数相加
 
 给你两个 非空 的链表，表示两个非负的整数。它们每位数字都是按照 逆序 的方式存储的，并且每个节点只能存储 一位 数字。
